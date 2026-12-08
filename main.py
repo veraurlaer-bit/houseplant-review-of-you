@@ -1,40 +1,34 @@
 #!/usr/bin/env python3
-"""Houseplant's one-line performance review -- make.fun entry.
+"""Your Houseplant's One-Line Review of You.
 
-The plant files its Q4 review of the human who supposedly looks
-after it, and the review goes to /output/entry.txt as a single line.
-
-Python standard library only; no third-party packages, no network.
+A stdlib-only entry generator. It assembles the plant's Q4 performance
+review of its caretaker and writes the single line to /output/entry.txt.
 """
 
 from pathlib import Path
 
-# Where the graded entry has to land.
-DESTINATION = Path("/output/entry.txt")
+# The plant's verdict, filed at the end of Q4.
+REVIEW_PARTS = [
+    "Q4 review: waters me like a rumor,",
+    "drags me toward the light, then forgets me for a week.",
+    "Still alive: a comment on my resilience, not his management.",
+]
 
-# The review itself, kept as three clauses so the sentence's rhythm
-# stays visible in the source. Joined with single spaces below;
-# the final text must read exactly as the fixed line.
-OPENING = "Q4 review: waters me like a rumor,"
-MIDDLE = "drags me toward the light, then forgets me for a week."
-CLOSING = "Still alive: a comment on my resilience, not his management."
+ENTRY_PATH = Path("/output/entry.txt")
 
 
 def compose_review() -> str:
-    """Assemble the three clauses into the one review line."""
-    clauses = [OPENING, MIDDLE, CLOSING]
-    return " ".join(clauses)
-
-
-def publish(review: str) -> None:
-    """Write the review line to the destination file."""
-    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
-    DESTINATION.write_text(review, encoding="utf-8")
+    """Stitch the review fragments into one line."""
+    return " ".join(REVIEW_PARTS)
 
 
 def main() -> None:
-    review = compose_review()
-    publish(review)
+    line = compose_review()
+    ENTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    # One line, one trailing newline: the gate reads the file as text.
+    with ENTRY_PATH.open("w", encoding="utf-8") as handle:
+        handle.write(line + "\n")
+    print(line)
 
 
 if __name__ == "__main__":
